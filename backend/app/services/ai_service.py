@@ -9,7 +9,7 @@ from app.models import MediaItem
 from app.schemas import AiRecommendation, RecommendResponse, ReviewDraftResponse
 
 OPENAI_COMPAT_PROVIDERS: dict[str, tuple[str, str]] = {
-    "nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions", "meta/llama-3.1-8b-instruct"),
+    "nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions", "nvidia/nemotron-3.5-lightning-30b-a3b"),
     "openai": ("https://api.openai.com/v1/chat/completions", "gpt-4o-mini"),
     "groq": ("https://api.groq.com/openai/v1/chat/completions", "llama-3.1-8b-instant"),
 }
@@ -156,7 +156,7 @@ async def _call_llm(prompt: str) -> str | None:
     provider = settings.llm_provider.strip().lower() or "nvidia"
 
     try:
-        async with httpx.AsyncClient(timeout=20.0) as client:
+        async with httpx.AsyncClient(timeout=35.0) as client:
             if provider in OPENAI_COMPAT_PROVIDERS:
                 url, default_model = OPENAI_COMPAT_PROVIDERS[provider]
                 model = settings.llm_model.strip() or default_model
@@ -176,12 +176,13 @@ async def _call_llm(prompt: str) -> str | None:
                             {"role": "user", "content": prompt},
                         ],
                         "temperature": 0.4,
-                        "max_tokens": 700,
+                        "max_tokens": 1500,
                     },
                 )
                 resp.raise_for_status()
                 data = resp.json()
-                return data["choices"][0]["message"]["content"].strip()
+                content = data["choices"][0]["message"].get("content")
+                return content.strip() if content else None
 
             if provider == "gemini":
                 model = settings.llm_model.strip() or "gemini-2.5-flash"

@@ -62,5 +62,5 @@ Open [http://localhost:5173](http://localhost:5173) in your browser. Vite proxie
 | `TMDB_API_KEY` | *(empty)* | TMDB v3 API key for metadata autofill; falls back to manual entry if empty |
 | `LLM_API_KEY` | *(empty)* | API key for the configured LLM provider; falls back to local catalog/formatter if empty |
 | `LLM_PROVIDER` | `nvidia` | LLM provider: `nvidia`, `gemini`, `openai`, or `groq` |
-| `LLM_MODEL` | *(provider default)* | Optional model override (defaults: `meta/llama-3.1-8b-instruct`, `gemini-2.5-flash`, `gpt-4o-mini`, `llama-3.1-8b-instant`) |
+| `LLM_MODEL` | *(provider default)* | Optional model override (defaults: `nvidia/nemotron-3.5-lightning-30b-a3b`, `gemini-2.5-flash`, `gpt-4o-mini`, `llama-3.1-8b-instant`) |
 | `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed CORS origins |
