@@ -35,7 +35,9 @@ export default function TmdbSearch({ onSelect }) {
     <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
       <div className="mb-3 flex items-center gap-2">
         <Sparkles className="h-4 w-4 text-[#2563EB]" />
-        <h2 className="font-display text-sm font-semibold text-[#0F172A]">TMDB Quick-Fill</h2>
+        <h2 className="font-display text-sm font-semibold text-[#0F172A]">
+          Quick-Fill Search (TMDB / iTunes)
+        </h2>
       </div>
 
       <form onSubmit={handleSearch} className="flex flex-col gap-2.5 sm:flex-row">
@@ -54,7 +56,7 @@ export default function TmdbSearch({ onSelect }) {
           disabled={loading || !query.trim()}
           className="rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          {loading ? 'Searching...' : 'Search TMDB'}
+          {loading ? 'Searching...' : 'Search'}
         </button>
       </form>
 

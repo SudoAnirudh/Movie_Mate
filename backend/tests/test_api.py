@@ -151,8 +151,15 @@ def test_delete_item(client: TestClient):
 
 
 def test_tmdb_and_ai_fallbacks(client: TestClient, monkeypatch):
+    from app.services import tmdb_service
+
     monkeypatch.setattr(settings, "tmdb_api_key", "")
     monkeypatch.setattr(settings, "llm_api_key", "")
+
+    async def fake_itunes(_query: str):
+        return []
+
+    monkeypatch.setattr(tmdb_service, "_search_itunes", fake_itunes)
 
     tmdb_resp = client.get("/api/tmdb/search", params={"q": "Severance"})
     assert tmdb_resp.status_code == 200
