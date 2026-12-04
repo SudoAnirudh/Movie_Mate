@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Database & Env
+*.db
+.env
+
+# Frontend
+node_modules/
+dist/
+
+# Docs (ignored per user request)
+docs/
+
+# OS & Editor
+.DS_Store
+.qodo/
